@@ -28,11 +28,12 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
 2. **Install dependencies for pye57**
    ```bash
    sudo apt update && sudo apt dist-upgrade
-   # not sure - sudo apt-get install build-essential gawk gcc g++ gfortran git texinfo bison libncurses-dev
+   # not sure - sudo apt install build-essential gawk gcc g++ gfortran git texinfo bison libncurses-dev
    sudo apt install libxerces-c-dev
    # dont think needed - sudo apt install python3-rpi.gpio
    # not sure probably - sudo apt install python3-rpi-lgpio
-   sudo apt-get install swig
+   sudo apt install swig
+   sudo apt install python3-opencv
    ```
 
 3. **Install lpgio**
