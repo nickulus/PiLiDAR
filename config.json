@@ -145,7 +145,7 @@
         "DEVICE": "STL27L",
         "STL27L": {
             "PORT_WIN": "COM3",
-            "PORT": "/dev/ttyUSB0",
+            "PORT": "/dev/ttyS0",
             "BAUDRATE": 921600,
             "SAMPLING_RATE": 21600,
             "OUT_LEN": 180,
@@ -230,7 +230,11 @@
         "INTENSITY_SUFFIX": "_intensity",
         "COLOR_SUFFIX": "_vertex",
         "INVERT_Z_AXIS": false,
-        "UP_VECTOR": [0, 0, 1],
+        "UP_VECTOR": [
+            0,
+            0,
+            1
+        ],
         "CLOUDCOMPARE_COMPATIBLE": false,
         "_coordinate_note": "INVERT_Z_AXIS: true für CloudCompare (Z nach oben). CLOUDCOMPARE_COMPATIBLE: Optimiert für CloudCompare-Import"
     },

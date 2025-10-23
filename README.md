@@ -25,7 +25,20 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    cd PiLiDAR
    ```
 
-2. **Python-Umgebung vorbereiten**  
+2. **Install dependencies for pye57**
+   ```bash
+   sudo apt update && sudo apt dist-upgrade
+   # not sure - sudo apt-get install build-essential gawk gcc g++ gfortran git texinfo bison libncurses-dev
+   sudo apt install libxerces-c-dev
+   # dont think needed - sudo apt install python3-rpi.gpio
+   # not sure probably - sudo apt install python3-rpi-lgpio
+   sudo apt-get install swig
+   ```
+
+3. **Install lpgio**
+   See https://abyz.me.uk/lg/download.html
+
+3. **Python-Umgebung vorbereiten**  
    Eine virtuelle Umgebung verhindert Konflikte mit anderen Projekten:
 
    ```bash
@@ -35,7 +48,7 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    pip install -r requirements.txt
    ```
 
-3. **Hardware verbinden**  
+4. **Hardware verbinden**  
    Die Tabelle zeigt, welche Pins auf dem Raspberry Pi 5 genutzt werden.  Die
    Ansteuerung erfolgt ausschließlich über PWM-Impulse am STEP-Pin des A4988.
 
@@ -53,7 +66,7 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    Kommandozeile).  Zusätzliche Schalter würden Einsteiger*innen nur verwirren
    – daher verzichten wir bewusst darauf.
 
-4. **Serielle Schnittstelle freigeben**  
+5. **Serielle Schnittstelle freigeben**  
    Der STL27L meldet sich als `/dev/ttyUSB0`.  Der folgende Befehl sorgt dafür,
    dass der Pi ohne Root-Rechte darauf zugreifen kann:
 
@@ -61,7 +74,7 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    sudo chmod a+rw /dev/ttyUSB0
    ```
 
-5. **Panorama-Software (optional aber empfohlen)**  
+6. **Panorama-Software (optional aber empfohlen)**  
    Für das automatische Stitchen sollte [Hugin](https://hugin.sourceforge.io/)
    installiert sein.  Unter Raspberry Pi OS gelingt das mit `sudo apt install
    hugin-tools`.
