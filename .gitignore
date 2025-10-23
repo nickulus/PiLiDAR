@@ -12,3 +12,5 @@ meshlab/tmp/*
 
 # usb_dump
 usb_dump/
+
+.venv/*
