@@ -220,23 +220,23 @@
         "OUTPUT_NAME": "_blended_fused.jpg"
     },
     "3D": {
-        "Y_OFFSET": -37.5,
+        "Y_OFFSET": 120,
         "Z_OFFSET": -41.9,
-        "_calibration_note": "Y_OFFSET: LiDAR-Position relativ zum Drehzentrum. Z_OFFSET: H\u00f6henunterschied f\u00fcr ebene B\u00f6den/Decken",
+        "_calibration_note": "Y_OFFSET: LiDAR position relative to the rotation center. Z_OFFSET: Height difference for flat floors/ceilings.",
         "NORMAL_RADIUS": 30,
         "SCALE": 0.001,
         "EXT": "ply",
         "ASCII": false,
         "INTENSITY_SUFFIX": "_intensity",
         "COLOR_SUFFIX": "_vertex",
-        "INVERT_Z_AXIS": false,
+        "INVERT_Z_AXIS": true,
         "UP_VECTOR": [
             0,
             0,
             1
         ],
-        "CLOUDCOMPARE_COMPATIBLE": false,
-        "_coordinate_note": "INVERT_Z_AXIS: true für CloudCompare (Z nach oben). CLOUDCOMPARE_COMPATIBLE: Optimiert für CloudCompare-Import"
+        "CLOUDCOMPARE_COMPATIBLE": true,
+        "_coordinate_note": "INVERT_Z_AXIS: true for CloudCompare (Z upwards). CLOUDCOMPARE_COMPATIBLE: Optimized for CloudCompare import."
     },
     "FILTERING": {
         "FILTER_ON_PI": false,
