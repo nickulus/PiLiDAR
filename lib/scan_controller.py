@@ -16,6 +16,7 @@ class ScanController:
         config,
         stepper_factory: Optional[Callable] = None,
         lidar_factory: Optional[Callable] = None,
+        imu_factory: Optional[Callable] = None,
     ) -> None:
         self.config = config
         self._status_callback: Optional[Callable[[str], None]] = None
@@ -31,6 +32,7 @@ class ScanController:
 
         self.stepper_factory = stepper_factory or self._default_stepper_factory
         self.lidar_factory = lidar_factory or self._default_lidar_factory
+        self.imu_factory = self._default_imu_factory
 
     # ------------------------------------------------------------------
     # factory helpers
@@ -57,6 +59,11 @@ class ScanController:
         from lib.lidar_driver import Lidar
 
         return Lidar(config)
+
+    def _default_imu_factory(self, config):  # pragma: no cover - hardware specific
+        from lib.imu_driver import MPU6050Wrapper
+
+        return MPU6050Wrapper(config)
 
 
     # ------------------------------------------------------------------
@@ -129,6 +136,7 @@ class ScanController:
 
         self.stepper = self.stepper_factory(self.config) if self.config.get("ENABLE_LIDAR") else None
         self.lidar = self.lidar_factory(self.config) if self.config.get("ENABLE_LIDAR") else None
+        self.imu = self.imu_factory(self.config) if self.config.get("ENABLE_IMU") else None
         if self.lidar is not None:
             self.lidar.set_status_callback(self._notify)
 

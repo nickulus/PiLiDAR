@@ -7,6 +7,7 @@
         "ENABLE_3D": "Controls whether point cloud files are generated from existing measurement data.",
         "ENABLE_VERTEXCOLOUR": "Enables colored point clouds. Requires a panorama; otherwise only intensity is used.",
         "ENABLE_FILTERING": "Activates optional smoothing: outlier points are removed, but this costs computation time on the Pi.",
+        "ENABLE_IMU": "Activates optional IMU (Inertial Measurement Unit) support for orientation data during scanning.",
         "SCANS_ROOT": "Parent folder in which each scan gets its own subdirectory. Default: 'scans'",
         "ANGULAR_DIGITS": "Number of decimal places for angle values in file names, e.g. image_12.345.jpg. Default: 3 digits",
         "LIDAR": {
@@ -126,6 +127,12 @@
                 "size_multiplier": "Scales the voxel size for fine alignment (ICP).",
                 "max_iterations": "Steps for fine registration."
             }
+        },
+        "IMU": {
+            "_description": "Settings for the Inertial Measurement Unit (IMU) sensor.",
+            "i2c_bus": "i2c bus number on the Raspberry Pi where the IMU is connected.",
+            "device_address": "i2c address of the IMU device.",
+            "frequency": "Frequency in Hz at which the IMU provides orientation data."
         }
     },
     "_CONFIG_VALUES": {
@@ -139,6 +146,7 @@
     "ENABLE_3D": true,
     "ENABLE_VERTEXCOLOUR": false,
     "ENABLE_FILTERING": false,
+    "ENABLE_IMU": false,
     "SCANS_ROOT": "scans",
     "ANGULAR_DIGITS": 3,
     "LIDAR": {
@@ -179,7 +187,7 @@
             ]
         },
         "RELAY_PIN": 24,
-        "SCAN_ANGLE": 180,
+        "SCAN_ANGLE": 360,
         "GEAR_RATIO": "1 + 38/14",
         "MICROSTEPS": 16,
         "USE_PWM": true,
@@ -268,5 +276,9 @@
             "max_iterations": 200
         }
     },
-    "ENABLE_IMU": true
+    "IMU": {
+        "i2c_bus": 3,
+        "device_address": 104,
+        "frequency": 50
+    }
 }

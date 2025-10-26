@@ -11,3 +11,4 @@ exifread>=3.0.0
 jupyter
 rpi-lgpio>=0.6
 #rpi-hardware-pwm>=0.2.2
+mpu6050>=0.0.3
