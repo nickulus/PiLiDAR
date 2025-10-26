@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import shutil
 from typing import Optional
 
 try:
@@ -41,7 +42,9 @@ class Config:
         self.base_dir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 
         # load config.json
-        with open(os.path.join(self.base_dir, file_path), 'r', encoding='utf-8') as file:
+        # remember the full path so we can save an audit copy later
+        self.config_file_path = os.path.join(self.base_dir, file_path)
+        with open(self.config_file_path, 'r', encoding='utf-8') as file:
             self.dict = json.load(file)
 
         # ``scans_root`` can be overridden for unit tests.  When no override is
@@ -127,6 +130,7 @@ class Config:
         self.pto_path = os.path.join(self.scan_dir, f'{self.scan_id}.pto')
         self.pano_path = os.path.join(self.scan_dir, f'{self.scan_id}{self.get("PANO", "OUTPUT_NAME")}')
         self.raw_path = os.path.join(self.scan_dir, f"{self.scan_id}{self.get('LIDAR', 'RAW_NAME')}")
+        self.config_audit_path = os.path.join(self.scan_dir, f"{self.scan_id}_config.json")
 
         ext = self.get("3D", "EXT")
         intensity_suffix = self.get("3D", "INTENSITY_SUFFIX", default="_intensity")
@@ -141,6 +145,33 @@ class Config:
         self.lidar_dir = make_dir(os.path.join(self.scan_dir, "lidar"))
 
         self.imglist = []
+
+    def save_audit(self):
+        '''create a config audit inside the scan folder'''
+        # Attempt to copy the original config file into the scan folder so
+        # every scan contains the exact configuration that was used.
+        try:
+            # If scan hasn't been initialized yet, ensure paths exist
+            if not hasattr(self, "scan_dir"):
+                self.init()
+
+            dest = getattr(self, "config_audit_path", None)
+            if dest is None:
+                dest = os.path.join(getattr(self, "scan_dir", self.base_dir), f"{getattr(self, 'scan_id', 'config')}_config.json")
+
+            # Prefer copying the original file so comments/formatting are preserved
+            try:
+                shutil.copyfile(self.config_file_path, dest)
+                return dest
+            except Exception:
+                # If copy fails (path missing or file unreadable) fall back
+                # to writing the current in-memory dict.
+                with open(dest, 'w', encoding='utf-8') as out_file:
+                    json.dump(self.dict, out_file, indent=2, ensure_ascii=False)
+                return dest
+        except Exception:
+            # Do not raise while cleaning up; return None to indicate failure
+            return None
 
 
     def set_device(self, device: str, *, use_hardware: Optional[bool] = None):

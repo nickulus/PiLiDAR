@@ -171,6 +171,10 @@ class ScanController:
                 "pointclouds": pointclouds,
                 "scan_dir": self.config.scan_dir,
             }
+            
+            if self.config.get("ENABLE_CONFIG_AUDIT", default=False):
+                self.config.save_audit()
+            
             self._notify("Scan erfolgreich abgeschlossen.")
             return result
         finally:

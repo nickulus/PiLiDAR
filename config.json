@@ -8,6 +8,7 @@
         "ENABLE_VERTEXCOLOUR": "Enables colored point clouds. Requires a panorama; otherwise only intensity is used.",
         "ENABLE_FILTERING": "Activates optional smoothing: outlier points are removed, but this costs computation time on the Pi.",
         "ENABLE_IMU": "Activates optional IMU (Inertial Measurement Unit) support for orientation data during scanning.",
+        "ENABLE_CONFIG_AUDIT": "true = Saves a copy of the current configuration inside each scan folder for future reference.",
         "SCANS_ROOT": "Parent folder in which each scan gets its own subdirectory. Default: 'scans'",
         "ANGULAR_DIGITS": "Number of decimal places for angle values in file names, e.g. image_12.345.jpg. Default: 3 digits",
         "LIDAR": {
@@ -147,6 +148,7 @@
     "ENABLE_VERTEXCOLOUR": false,
     "ENABLE_FILTERING": false,
     "ENABLE_IMU": false,
+    "ENABLE_CONFIG_AUDIT": true,
     "SCANS_ROOT": "scans",
     "ANGULAR_DIGITS": 3,
     "LIDAR": {
@@ -228,7 +230,7 @@
         "OUTPUT_NAME": "_blended_fused.jpg"
     },
     "3D": {
-        "Y_OFFSET": 120,
+        "Y_OFFSET": 130,
         "Z_OFFSET": -41.9,
         "_calibration_note": "Y_OFFSET: LiDAR position relative to the rotation center. Z_OFFSET: Height difference for flat floors/ceilings.",
         "NORMAL_RADIUS": 30,
