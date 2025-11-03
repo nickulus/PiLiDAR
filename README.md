@@ -19,27 +19,27 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
 ## 1. Installation und Vorbereitung
 
 1. **Repository klonen**
-
    ```bash
    git clone https://github.com/<dein-account>/PiLiDAR.git
    cd PiLiDAR
    ```
 
-2. **Install dependencies for pye57**
+1. **Install RaspAP with AP-STA mode**
+   Optionally, install RaspAP with AP-STA mode to enable direct wifi connection to Raspberry Pi.
+   See https://docs.raspap.com/features-experimental/ap-sta/
+
+1. **Install dependencies**
    ```bash
    sudo apt update && sudo apt dist-upgrade
-   # not sure - sudo apt install build-essential gawk gcc g++ gfortran git texinfo bison libncurses-dev
    sudo apt install libxerces-c-dev
-   # dont think needed - sudo apt install python3-rpi.gpio
-   # not sure probably - sudo apt install python3-rpi-lgpio
    sudo apt install swig
    sudo apt install python3-opencv
    ```
 
-3. **Install lpgio**
+1. **Install lpgio**
    See https://abyz.me.uk/lg/download.html
 
-3. **Python-Umgebung vorbereiten**  
+1. **Python-Umgebung vorbereiten**  
    Eine virtuelle Umgebung verhindert Konflikte mit anderen Projekten:
 
    ```bash
@@ -49,7 +49,7 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    pip install -r requirements.txt
    ```
 
-4. **Hardware verbinden**  
+1. **Hardware verbinden**  
    Die Tabelle zeigt, welche Pins auf dem Raspberry Pi 5 genutzt werden.  Die
    Ansteuerung erfolgt ausschließlich über PWM-Impulse am STEP-Pin des A4988.
 
@@ -67,7 +67,7 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    Kommandozeile).  Zusätzliche Schalter würden Einsteiger*innen nur verwirren
    – daher verzichten wir bewusst darauf.
 
-5. **Serielle Schnittstelle freigeben**  
+1. **Serielle Schnittstelle freigeben**  
    Der STL27L meldet sich als `/dev/ttyUSB0`.  Der folgende Befehl sorgt dafür,
    dass der Pi ohne Root-Rechte darauf zugreifen kann:
 
@@ -75,7 +75,7 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    sudo chmod a+rw /dev/ttyUSB0
    ```
 
-6. **Panorama-Software (optional aber empfohlen)**  
+1. **Panorama-Software (optional aber empfohlen)**  
    Für das automatische Stitchen sollte [Hugin](https://hugin.sourceforge.io/)
    installiert sein.  Unter Raspberry Pi OS gelingt das mit `sudo apt install
    hugin-tools`.
