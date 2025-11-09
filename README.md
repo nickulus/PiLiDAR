@@ -68,11 +68,24 @@ Die folgenden Kapitel führen dich kommentiert durch den kompletten Workflow.
    – daher verzichten wir bewusst darauf.
 
 1. **Serielle Schnittstelle freigeben**  
+   If using USB for the STL27L:
    Der STL27L meldet sich als `/dev/ttyUSB0`.  Der folgende Befehl sorgt dafür,
    dass der Pi ohne Root-Rechte darauf zugreifen kann:
 
    ```bash
    sudo chmod a+rw /dev/ttyUSB0
+   ```
+
+   If using serial GPIO for the STL27L:
+   ```
+   sudo raspi-config
+   ```
+   Select "Interface Options", then "Serial Port". When prompted, do not allow shell over serial, and enable serial port. Reboot.
+   
+   Then run this command to allow non-root users access to the serial device:
+
+   ```bash
+   sudo chmod a+rw /dev/ttyAMA0
    ```
 
 1. **Panorama-Software (optional aber empfohlen)**  
