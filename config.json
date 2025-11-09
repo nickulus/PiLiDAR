@@ -189,7 +189,7 @@
             ]
         },
         "RELAY_PIN": 24,
-        "SCAN_ANGLE": 360,
+        "SCAN_ANGLE": 200,
         "GEAR_RATIO": "1 + 38/14",
         "MICROSTEPS": 16,
         "USE_PWM": true,
